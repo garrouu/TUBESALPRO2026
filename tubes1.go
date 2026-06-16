@@ -46,21 +46,27 @@ func bacaInt(tanya string) int {
 		}
 		var buang string
 		fmt.Scan(&buang)
-		fmt.Println("          Input harus berupa angka. Coba lagi.")
+		fmt.Println("				Input harus berupa angka. Coba lagi.")
 	}
 }
 
 func bacaFloat(tanya string) float64 {
 	var angka float64
+
 	for {
 		fmt.Print(tanya)
+
 		_, err := fmt.Scan(&angka)
-		if err == nil && angka >= 1.0 && angka <= 5.0 {
-			return angka
+
+		if err == nil {
+			if angka >= 1.0 && angka <= 5.0 {
+				return angka
+			}
+			fmt.Println("				Rating harus antara 1.0 sampai 5.0. Coba lagi.")
+		} else {
+			fmt.Println("				Input harus berupa angka. Coba lagi.")
+			fmt.Scanln()
 		}
-		var buang string
-		fmt.Scan(&buang)
-		fmt.Println("          Rating harus antara 1.0 sampai 5.0. Coba lagi.")
 	}
 }
 
@@ -73,7 +79,7 @@ func bacaKata(tanya string) string {
 
 func jeda() {
 	fmt.Println()
-	fmt.Print("          Tekan Enter untuk kembali...")
+	fmt.Print("			Tekan Enter untuk kembali...")
 	fmt.Scanln()
 	fmt.Scanln()
 }
@@ -90,12 +96,12 @@ const lebarTabel int = 99
 
 func header() {
 	p := pad(lebarTabel)
-	fmt.Printf("%s┌─────────────────────────────────────────────────────────────────────────────────────────────────┐\n", p)
-	fmt.Printf("%s│                                                                                                 │\n", p)
-	fmt.Printf("%s│                                🏘️  DATA KEAHLIAN WARGA   🏘️                                     │\n", p)
-	fmt.Printf("%s│                           📋 Rekam Jejak Reputasi Pekerja Desa                                  │\n", p)
-	fmt.Printf("%s│                                                                                                 │\n", p)
-	fmt.Printf("%s└─────────────────────────────────────────────────────────────────────────────────────────────────┘\n", p)
+	fmt.Printf("%s			┌─────────────────────────────────────────────────────────────────────────────────────────────────┐\n", p)
+	fmt.Printf("%s			│                                                                                                 │\n", p)
+	fmt.Printf("%s			│                                🗂️  DATA KEAHLIAN WARGA  🗃️                                      │\n", p)
+	fmt.Printf("%s			│                           📋 Rekam Jejak Reputasi Pekerja Desa                                  │\n", p)
+	fmt.Printf("%s			│                                                                                                 │\n", p)
+	fmt.Printf("%s			└─────────────────────────────────────────────────────────────────────────────────────────────────┘\n", p)
 }
 
 func outputTabel(A TabData, n int, status *string) {
@@ -107,16 +113,16 @@ func outputTabel(A TabData, n int, status *string) {
 	p := pad(lebarTabel)
 
 	if n != 0 {
-		fmt.Printf("%s┌────┬──────────────────────┬───────┬──────────────────┬───────────────────┬────────────┬────────┐\n", p)
-		fmt.Printf("%s│ %-3s│ %-21s│ %-6s│ %-17s│ %-18s│ %-11s│ %-7s│\n", p,
-			"No", "Nama", "Usia", "Desa", "Keahlian", "Pengalaman", "Rating")
-		fmt.Printf("%s├────┼──────────────────────┼───────┼──────────────────┼───────────────────┼────────────┼────────┤\n", p)
+		fmt.Printf("%s			┌────┬──────────────────────┬───────┬──────────────────┬───────────────────┬────────────┬────────┐\n", p)
+		fmt.Printf("%s			│ %-3s│ %-21s│ %-6s│ %-17s│ %-18s│ %-11s│ %-7s│\n", p,
+						"No", "Nama", "Usia", "Desa", "Keahlian", "Pengalaman", "Rating")
+		fmt.Printf("%s			├────┼──────────────────────┼───────┼──────────────────┼───────────────────┼────────────┼────────┤\n", p)
 		cetakIsiTabel(A, n)
-		fmt.Printf("%s└────┴──────────────────────┴───────┴──────────────────┴───────────────────┴────────────┴────────┘\n", p)
+		fmt.Printf("%s			└────┴──────────────────────┴───────┴──────────────────┴───────────────────┴────────────┴────────┘\n", p)
 	} else {
-		fmt.Printf("%s┌─────────────────────────────────────────────────────────────────────────────────────────────────┐\n", p)
-		fmt.Printf("%s│                               ⌕  Belum ada data warga                                           │\n", p)
-		fmt.Printf("%s└─────────────────────────────────────────────────────────────────────────────────────────────────┘\n", p)
+		fmt.Printf("%s			┌─────────────────────────────────────────────────────────────────────────────────────────────────┐\n", p)
+		fmt.Printf("%s			│                               ⌕  Belum ada data warga                                           │\n", p)
+		fmt.Printf("%s			└─────────────────────────────────────────────────────────────────────────────────────────────────┘\n", p)
 	}
 
 	fmt.Println()
@@ -132,28 +138,28 @@ func cetakIsiTabel(A TabData, n int) {
 	p := pad(lebarTabel)
 	var i int
 	for i = 0; i < n; i++ {
-		fmt.Printf("%s│ %-3d│ %-21s│ %-6d│ %-17s│ %-18s│ %-10d │ %-6.1f │\n", p,
+		fmt.Printf("%s			│ %-3d│ %-21s│ %-6d│ %-17s│ %-18s│ %-10d │ %-6.1f │\n", p,
 			i+1, A[i].Nama, A[i].Usia, A[i].Desa, A[i].Keahlian, A[i].Pengalaman, A[i].Rating)
 	}
 }
 
 func cetakHeaderHasilCari() {
 	p := pad(lebarTabel)
-	fmt.Printf("%s┌────┬──────────────────────┬───────┬──────────────────┬───────────────────┬────────────┬────────┐\n", p)
-	fmt.Printf("%s│ %-3s│ %-21s│ %-6s│ %-17s│ %-18s│ %-11s│ %-7s│\n", p,
-		"No", "Nama", "Usia", "Desa", "Keahlian", "Pengalaman", "Rating")
-	fmt.Printf("%s├────┼──────────────────────┼───────┼──────────────────┼───────────────────┼────────────┼────────┤\n", p)
+	fmt.Printf("%s			┌────┬──────────────────────┬───────┬──────────────────┬───────────────────┬────────────┬────────┐\n", p)
+	fmt.Printf("%s			│ %-3s│ %-21s│ %-6s│ %-17s│ %-18s│ %-11s│ %-7s│\n", p,
+					"No", "Nama", "Usia", "Desa", "Keahlian", "Pengalaman", "Rating")
+	fmt.Printf("%s			├────┼──────────────────────┼───────┼──────────────────┼───────────────────┼────────────┼────────┤\n", p)
 }
 
 func cetakBarisWarga(no int, w Warga) {
 	p := pad(lebarTabel)
-	fmt.Printf("%s│ %-3d│ %-21s│ %-6d│ %-17s│ %-18s│ %-10d │ %-6.1f │\n", p,
+	fmt.Printf("%s			│ %-3d│ %-21s│ %-6d│ %-17s│ %-18s│ %-10d │ %-6.1f │\n", p,
 		no, w.Nama, w.Usia, w.Desa, w.Keahlian, w.Pengalaman, w.Rating)
 }
 
 func cetakGarisBawahTabel() {
 	p := pad(lebarTabel)
-	fmt.Printf("%s└────┴──────────────────────┴───────┴──────────────────┴───────────────────┴────────────┴────────┘\n", p)
+	fmt.Printf("%s			└────┴──────────────────────┴───────┴──────────────────┴───────────────────┴────────────┴────────┘\n", p)
 }
 
 const lebarAwal int = 65
@@ -166,47 +172,48 @@ func halamanAwal() {
 
 	p := pad(lebarAwal)
 
-	fmt.Printf("%s┌───────────────────────────────────────────────────────────────┐\n", p)
-	fmt.Printf("%s│                                                               │\n", p)
-	fmt.Printf("%s│        🏘️   Selamat Datang di SkillDesa   🏘️                  │\n", p)
-	fmt.Printf("%s│                                                               │\n", p)
-	fmt.Printf("%s│   📋 Sistem Pendataan Keahlian & Reputasi Pekerja Desa        │\n", p)
-	fmt.Printf("%s│      yang Belum Terjangkau Platform Digital                   │\n", p)
-	fmt.Printf("%s│                                                               │\n", p)
-	fmt.Printf("%s│   ✨ Catat. Temukan. Percayakan.                              │\n", p)
-	fmt.Printf("%s│                                                               │\n", p)
-	fmt.Printf("%s└───────────────────────────────────────────────────────────────┘\n", p)
+	fmt.Printf("%s			┌───────────────────────────────────────────────────────────────┐\n", p)
+	fmt.Printf("%s			│                                                               │\n", p)
+	fmt.Printf("%s			│              💡 Selamat Datang di SkillHub 🛠️      	        │\n", p)
+	fmt.Printf("%s			│                                                               │\n", p)
+	fmt.Printf("%s			│          📋 Sistem Pendataan Keahlian, Pengalaman             │\n", p)
+	fmt.Printf("%s			│                   & Reputasi Pekerja Desa		        │\n", p)
+	fmt.Printf("%s			│                                                               │\n", p)
+	fmt.Printf("%s			│           ✨ Keahlian Terdata, Kesempatan Terbuka.            │\n", p)
+	fmt.Printf("%s			│                                                               │\n", p)
+	fmt.Printf("%s			└───────────────────────────────────────────────────────────────┘\n", p)
 	fmt.Println()
-	fmt.Printf("%s[1]  ▶  Masuk ke Menu Utama\n", p)
-	fmt.Printf("%s[0]  ✖  Keluar dari Program\n", p)
+	fmt.Printf("%s			  [1] ▶  Masuk ke Menu Utama\n", p)
+	fmt.Printf("%s			  [0] ✖  Keluar dari Program\n", p)
 	fmt.Println()
-	fmt.Printf("%s╰┈➤  ", p)
+	fmt.Printf("%s			  ╰┈➤  ", p)
 }
 
 func menuUtama(pilihan *int, A TabData, n int, status *string) {
 	outputTabel(A, n, status)
 	p := pad(lebarTabel)
-	fmt.Printf("%s[1]  ➕  Tambah Data Warga\n", p)
-	fmt.Printf("%s[2]  🔎  Cari Warga\n", p)
-	fmt.Printf("%s[3]  📶  Urutkan Data\n", p)
-	fmt.Printf("%s[4]  📝  Edit Data Warga\n", p)
-	fmt.Printf("%s[5]  🗑️   Hapus Data Warga\n", p)
-	fmt.Printf("%s[6]  📊  Laporan Rekapitulasi\n", p)
-	fmt.Printf("%s[0]  ⬅️   Kembali ke Halaman Awal\n", p)
+	fmt.Printf("%s			[1]  ➕  Tambah Data Warga\n", p)
+	fmt.Printf("%s			[2]  🔎  Cari Warga\n", p)
+	fmt.Printf("%s			[3]  📶  Urutkan Data\n", p)
+	fmt.Printf("%s			[4]  📝  Edit Data Warga\n", p)
+	fmt.Printf("%s			[5]  🗑️  Hapus Data Warga\n", p)
+	fmt.Printf("%s			[6]  📊  Laporan Rekapitulasi\n", p)
+	fmt.Printf("%s			[0]  ⬅️   Kembali ke Halaman Awal\n", p)
 	fmt.Println()
-	fmt.Printf("%s╰┈➤  ", p)
+	fmt.Printf("%s			╰┈➤  ", p)
 	fmt.Scan(pilihan)
 }
 
+//menambahkan data
 func tambahWarga(A *TabData, n *int, status *string) {
 	var lanjut bool = true
 
 	for lanjut {
 		outputTabel(*A, *n, status)
 		p := pad(lebarTabel)
-		fmt.Printf("%sKetik nama warga, atau 0 untuk kembali.\n", p)
+		fmt.Printf("%s			Ketik nama warga, atau 0 untuk kembali.\n", p)
 		fmt.Println()
-		fmt.Printf("%sNama            : ", p)
+		fmt.Printf("%s			Nama            : ", p)
 
 		var nama string
 		fmt.Scan(&nama)
@@ -217,21 +224,22 @@ func tambahWarga(A *TabData, n *int, status *string) {
 			var w Warga
 			w.ID = idCounter
 			w.Nama = nama
-			w.Usia = bacaInt(p + "Usia            : ")
-			w.Desa = bacaKata(p + "Desa/Kelurahan  : ")
-			w.Keahlian = bacaKata(p + "Keahlian        : ")
-			w.Pengalaman = bacaInt(p + "Pengalaman (th) : ")
-			w.Rating = bacaFloat(p + "Rating (1.0-5.0): ")
+			w.Usia = bacaInt(p + "			Usia            : ")
+			w.Desa = bacaKata(p + "			Desa/Kelurahan  : ")
+			w.Keahlian = bacaKata(p + "			Keahlian        : ")
+			w.Pengalaman = bacaInt(p + "			Pengalaman (th) : ")
+			w.Rating = bacaFloat(p + "			Rating (1.0-5.0): ")
 
 			A[*n] = w
 			*n++
 			idCounter++
 
-			*status = "✅ Data warga berhasil ditambahkan."
+			*status = "			✅ Data warga berhasil ditambahkan."
 		}
 	}
 }
 
+//mencari data
 func menuCari(A TabData, n int, status *string) {
 	var pilihan int
 	var lanjut bool = true
@@ -239,11 +247,11 @@ func menuCari(A TabData, n int, status *string) {
 	for lanjut {
 		outputTabel(A, n, status)
 		p := pad(lebarTabel)
-		fmt.Printf("%s[1]  🔡  Cari Berdasarkan Nama \n", p)
-		fmt.Printf("%s[2]  🔑  Cari Berdasarkan Keahlian \n", p)
-		fmt.Printf("%s[0]  ⬅️   Kembali\n", p)
+		fmt.Printf("%s			[1]  🔡  Cari Berdasarkan Nama \n", p)
+		fmt.Printf("%s			[2]  🔑  Cari Berdasarkan Keahlian \n", p)
+		fmt.Printf("%s			[0]  ⬅️   Kembali\n", p)
 		fmt.Println()
-		fmt.Printf("%s╰┈➤  ", p)
+		fmt.Printf("%s			╰┈➤  ", p)
 		fmt.Scan(&pilihan)
 
 		switch pilihan {
@@ -254,15 +262,16 @@ func menuCari(A TabData, n int, status *string) {
 		case 0:
 			lanjut = false
 		default:
-			*status = "⚠️  Pilihan tidak valid."
+			*status = "			⚠️  Pilihan tidak valid."
 		}
 	}
 }
 
+//mencari nama
 func sequentialSearchNama(A TabData, n int, status *string) {
 	outputTabel(A, n, status)
 	p := pad(lebarTabel)
-	fmt.Printf("%sKata kunci nama (0 untuk kembali): ", p)
+	fmt.Printf("%s			Kata kunci nama (0 untuk kembali): ", p)
 
 	var keyword string
 	fmt.Scan(&keyword)
@@ -295,26 +304,27 @@ func sequentialSearchNama(A TabData, n int, status *string) {
 	fmt.Println()
 
 	if ditemukan {
-		fmt.Printf("%sDitemukan %d data.\n", p, nHasil)
+		fmt.Printf("%s			Ditemukan %d data.\n", p, nHasil)
 	} else {
-		fmt.Printf("%s⚠️  Warga dengan nama '%s' tidak ditemukan.\n", p, keyword)
+		fmt.Printf("%s			⚠️  Warga dengan nama '%s' tidak ditemukan.\n", p, keyword)
 	}
 
 	fmt.Println()
-	fmt.Printf("%sTekan Enter untuk kembali...", p)
+	fmt.Printf("%s			Tekan Enter untuk kembali...", p)
 	fmt.Scanln()
 	fmt.Scanln()
 }
 
+//mencari berdasarkan keahlian (data)
 func binarySearchKeahlian(A TabData, n int, status *string) {
 	outputTabel(A, n, status)
 	p := pad(lebarTabel)
-	fmt.Printf("%sKeahlian yang dicari (0 untuk kembali): ", p)
+	fmt.Printf("%s			Keahlian yang dicari (0 untuk kembali): ", p)
 
 	var keyword string
 	fmt.Scan(&keyword)
 
-	if keyword == "0" {
+	if keyword ==	"0" {
 		return
 	}
 
@@ -362,7 +372,7 @@ func binarySearchKeahlian(A TabData, n int, status *string) {
 	fmt.Println()
 
 	if idxTengah == -1 {
-		fmt.Printf("%s⚠️  Keahlian '%s' tidak ditemukan.\n", p, keyword)
+		fmt.Printf("%			s⚠️  Keahlian '%s' tidak ditemukan.\n", p, keyword)
 	} else {
 		cetakHeaderHasilCari()
 
@@ -381,11 +391,11 @@ func binarySearchKeahlian(A TabData, n int, status *string) {
 
 		cetakGarisBawahTabel()
 		fmt.Println()
-		fmt.Printf("%sDitemukan %d data dengan keahlian '%s'.\n", p, nHasil, keyword)
+		fmt.Printf("%s			Ditemukan %d data dengan keahlian '%s'.\n", p, nHasil, keyword)
 	}
 
 	fmt.Println()
-	fmt.Printf("%sTekan Enter untuk kembali...", p)
+	fmt.Printf("%s			Tekan Enter untuk kembali...", p)
 	fmt.Scanln()
 	fmt.Scanln()
 }
@@ -398,11 +408,11 @@ func menuUrutkan(A *TabData, n int, status *string) {
 	for lanjut {
 		outputTabel(*A, n, status)
 		p := pad(lebarTabel)
-		fmt.Printf("%s[1]  ⬆️   Urutkan Rating Tertinggi \n", p)
-		fmt.Printf("%s[2]  ⬇️   Urutkan Pengalaman Terlama \n", p)
-		fmt.Printf("%s[0]  ⬅️   Kembali\n", p)
+		fmt.Printf("%s			[1]  ⬆️   Urutkan Rating Tertinggi \n", p)
+		fmt.Printf("%s			[2]  ⬇️   Urutkan Pengalaman Terlama \n", p)
+		fmt.Printf("%s			[0]  ⬅️   Kembali\n", p)
 		fmt.Println()
-		fmt.Printf("%s╰┈➤  ", p)
+		fmt.Printf("%s			╰┈➤  ", p)
 		fmt.Scan(&pilihan)
 
 		switch pilihan {
@@ -413,7 +423,7 @@ func menuUrutkan(A *TabData, n int, status *string) {
 		case 0:
 			lanjut = false
 		default:
-			*status = "⚠️  Pilihan tidak valid."
+			*status = "			⚠️  Pilihan tidak valid."
 		}
 	}
 }
@@ -431,7 +441,7 @@ func selectionSortRating(A *TabData, n int, status *string) {
 		A[i], A[maxIdx] = A[maxIdx], A[i]
 	}
 
-	*status = "✅ Data diurutkan: Rating Tertinggi ke Terendah."
+	*status = "			✅ Data diurutkan: Rating Tertinggi ke Terendah."
 }
 
 func insertionSortPengalaman(A *TabData, n int, status *string) {
@@ -449,7 +459,7 @@ func insertionSortPengalaman(A *TabData, n int, status *string) {
 		A[j+1] = kunci
 	}
 
-	*status = "✅ Data diurutkan: Pengalaman Terlama ke Tersingkat."
+	*status = "			✅ Data diurutkan: Pengalaman Terlama ke Tersingkat."
 }
 
 //fungsi untuk edit data
@@ -459,31 +469,31 @@ func editData(A *TabData, n int, status *string) {
 	for lanjut {
 		outputTabel(*A, n, status)
 		p := pad(lebarTabel)
-		fmt.Printf("%sMasukkan nomor data yang ingin diedit, atau 0 untuk kembali.\n", p)
+		fmt.Printf("%s			Masukkan nomor data yang ingin diedit, atau 0 untuk kembali.\n", p)
 		fmt.Println()
 
 		var noData int
-		fmt.Printf("%sNomor data: ", p)
+		fmt.Printf("%s			Nomor data: ", p)
 		fmt.Scan(&noData)
 
 		if noData == 0 {
 			lanjut = false
 		} else if noData < 1 || noData > n {
-			*status = "⚠️  Nomor data tidak valid."
+			*status = "			⚠️  Nomor data tidak valid."
 		} else {
 			idx := binarySearchNoUrut(*A, n, noData)
 
 			if idx == -1 {
-				*status = "⚠️  Data tidak ditemukan."
+				*status = "			⚠️  Data tidak ditemukan."
 			} else {
 				outputTabel(*A, n, status)
-				fmt.Printf("%sData yang akan diedit:\n", p)
-				fmt.Printf("%sNama: %s | Usia: %d | Desa: %s | Keahlian: %s | Pengalaman: %d | Rating: %.1f\n",
-					p, A[idx].Nama, A[idx].Usia, A[idx].Desa, A[idx].Keahlian, A[idx].Pengalaman, A[idx].Rating)
+				fmt.Printf("%s			Data yang akan diedit:\n", p)
+				fmt.Printf("%s			Nama: %s | Usia: %d | Desa: %s | Keahlian: %s | Pengalaman: %d | Rating: %.1f\n",
+								p, A[idx].Nama, A[idx].Usia, A[idx].Desa, A[idx].Keahlian, A[idx].Pengalaman, A[idx].Rating)
 				fmt.Println()
-				fmt.Printf("%sPilih kolom: nama | usia | desa | keahlian | pengalaman | rating | 0=kembali\n", p)
+				fmt.Printf("%s			Pilih kolom: nama | usia | desa | keahlian | pengalaman | rating | 0=kembali\n", p)
 				fmt.Println()
-				fmt.Printf("%sKolom: ", p)
+				fmt.Printf("%s			Kolom: ", p)
 
 				var kolom string
 				fmt.Scan(&kolom)
@@ -491,29 +501,29 @@ func editData(A *TabData, n int, status *string) {
 
 				switch kolom {
 				case "nama":
-					fmt.Printf("%sNama baru: ", p)
+					fmt.Printf("%s			Nama baru: ", p)
 					fmt.Scan(&A[idx].Nama)
-					*status = "✅ Nama berhasil diperbarui."
+					*status = "			✅ Nama berhasil diperbarui."
 				case "usia":
-					A[idx].Usia = bacaInt(p + "Usia baru: ")
-					*status = "✅ Usia berhasil diperbarui."
+					A[idx].Usia = bacaInt(p + "			Usia baru: ")
+					*status = "			✅ Usia berhasil diperbarui."
 				case "desa":
-					fmt.Printf("%sDesa baru: ", p)
+					fmt.Printf("%s			Desa baru: ", p)
 					fmt.Scan(&A[idx].Desa)
-					*status = "✅ Desa berhasil diperbarui."
+					*status = "			✅ Desa berhasil diperbarui."
 				case "keahlian":
-					fmt.Printf("%sKeahlian baru: ", p)
+					fmt.Printf("%s			Keahlian baru: ", p)
 					fmt.Scan(&A[idx].Keahlian)
-					*status = "✅ Keahlian berhasil diperbarui."
+					*status = "			✅ Keahlian berhasil diperbarui."
 				case "pengalaman":
-					A[idx].Pengalaman = bacaInt(p + "Pengalaman baru (tahun): ")
-					*status = "✅ Pengalaman berhasil diperbarui."
+					A[idx].Pengalaman = bacaInt(p + "			Pengalaman baru (tahun): ")
+					*status = "			✅ Pengalaman berhasil diperbarui."
 				case "rating":
-					A[idx].Rating = bacaFloat(p + "Rating baru (1.0-5.0): ")
-					*status = "✅ Rating berhasil diperbarui."
+					A[idx].Rating = bacaFloat(p + "			Rating baru (1.0-5.0): ")
+					*status = "			✅ Rating berhasil diperbarui."
 				case "0":
 				default:
-					*status = "⚠️  Nama kolom tidak valid."
+					*status = "			⚠️  Nama kolom tidak valid."
 				}
 			}
 		}
@@ -527,22 +537,22 @@ func hapusData(A *TabData, n *int, status *string) {
 	for lanjut {
 		outputTabel(*A, *n, status)
 		p := pad(lebarTabel)
-		fmt.Printf("%sMasukkan nomor data yang ingin dihapus, atau 0 untuk kembali.\n", p)
+		fmt.Printf("%s			Masukkan nomor data yang ingin dihapus, atau 0 untuk kembali.\n", p)
 		fmt.Println()
 
 		var noData int
-		fmt.Printf("%sNomor data: ", p)
+		fmt.Printf("%s			Nomor data: ", p)
 		fmt.Scan(&noData)
 
 		if noData == 0 {
 			lanjut = false
 		} else if noData < 1 || noData > *n {
-			*status = "⚠️  Nomor data tidak valid."
+			*status = "			⚠️  Nomor data tidak valid."
 		} else {
 			idx := binarySearchNoUrut(*A, *n, noData)
 
 			if idx == -1 {
-				*status = "⚠️  Data tidak ditemukan."
+				*status = "			⚠️  Data tidak ditemukan."
 			} else {
 				namaHapus := A[idx].Nama
 
@@ -552,7 +562,7 @@ func hapusData(A *TabData, n *int, status *string) {
 				}
 				*n--
 
-				*status = "🗑️  Data '" + namaHapus + "' berhasil dihapus."
+				*status = "			🗑️  Data '" + namaHapus + "' berhasil dihapus."
 			}
 		}
 	}
@@ -584,9 +594,9 @@ func laporan(A TabData, n int, status *string) {
 	p := pad(lebarTabel)
 
 	if n == 0 {
-		fmt.Printf("%sBelum ada data untuk ditampilkan.\n", p)
+		fmt.Printf("%s			Belum ada data untuk ditampilkan.\n", p)
 		fmt.Println()
-		fmt.Printf("%sTekan Enter untuk kembali...", p)
+		fmt.Printf("%s			Tekan Enter untuk kembali...", p)
 		fmt.Scanln()
 		fmt.Scanln()
 		return
@@ -643,25 +653,25 @@ func laporan(A TabData, n int, status *string) {
 		}
 	}
 
-	fmt.Printf("%s┌─────────────────────────────────────────────────────────────────────────────────────────────────┐\n", p)
-	fmt.Printf("%s│                             📊  LAPORAN REKAPITULASI                                           │\n", p)
-	fmt.Printf("%s├─────────────────────────────────────────────────────────────────────────────────────────────────┤\n", p)
-	fmt.Printf("%s│  👥 Total Warga          : %-70d│\n", p, n)
-	fmt.Printf("%s│  ⭐ Rata-rata Rating     : %-70s│\n", p, fmt.Sprintf("%.2f / 5.0", rataRating))
-	fmt.Printf("%s│  🕐 Rata-rata Pengalaman : %-70s│\n", p, fmt.Sprintf("%.1f tahun", rataPengalaman))
-	fmt.Printf("%s│  🔨 Keahlian Terbanyak   : %-70s│\n", p, fmt.Sprintf("%s (%d orang)", keahlianTerbanyak, jmlTerbanyak))
-	fmt.Printf("%s├─────────────────────────────────────────────────────────────────────────────────────────────────┤\n", p)
-	fmt.Printf("%s│  🏆 Rating Tertinggi     : %-70s│\n", p, fmt.Sprintf("%s (%.1f)", wargaTertinggi.Nama, wargaTertinggi.Rating))
-	fmt.Printf("%s│  💼 Pengalaman Terlama   : %-70s│\n", p, fmt.Sprintf("%s (%d tahun)", wargaTerlama.Nama, wargaTerlama.Pengalaman))
-	fmt.Printf("%s├─────────────────────────────────────────────────────────────────────────────────────────────────┤\n", p)
-	fmt.Printf("%s│  📂 Rekap per Keahlian:                                                                        │\n", p)
+	fmt.Printf("%s			┌──────────────────────────────────────────────────────────────────────────────────────────────────┐\n", p)
+	fmt.Printf("%s			│                             📊  LAPORAN REKAPITULASI      	                                   │\n", p)
+	fmt.Printf("%s			├──────────────────────────────────────────────────────────────────────────────────────────────────┤\n", p)
+	fmt.Printf("%s			│  👥 Total Warga          : %-70d│\n", p, n)
+	fmt.Printf("%s			│  ⭐ Rata-rata Rating     : %-70s│\n", p, fmt.Sprintf("%.2f / 5.0", rataRating))
+	fmt.Printf("%s			│  🕐 Rata-rata Pengalaman : %-70s│\n", p, fmt.Sprintf("%.1f tahun", rataPengalaman))
+	fmt.Printf("%s			│  🔨 Keahlian Terbanyak   : %-70s│\n", p, fmt.Sprintf("%s (%d orang)", keahlianTerbanyak, jmlTerbanyak))
+	fmt.Printf("%s			├──────────────────────────────────────────────────────────────────────────────────────────────────┤\n", p)
+	fmt.Printf("%s			│  🏆 Rating Tertinggi     : %-70s│\n", p, fmt.Sprintf("%s (%.1f)", wargaTertinggi.Nama, wargaTertinggi.Rating))
+	fmt.Printf("%s			│  💼 Pengalaman Terlama   : %-70s│\n", p, fmt.Sprintf("%s (%d tahun)", wargaTerlama.Nama, wargaTerlama.Pengalaman))
+	fmt.Printf("%s			├──────────────────────────────────────────────────────────────────────────────────────────────────┤\n", p)
+	fmt.Printf("%s			│  📂 Rekap per Keahlian:                                                      	                   │\n", p)
 	for k = 0; k < nKeahlian; k++ {
-		fmt.Printf("%s│     %-20s : %-70s│\n", p, namaKeahlian[k], fmt.Sprintf("%d orang", jmlKeahlian[k]))
+		fmt.Printf("%s			│     %-20s : %-70s│\n", p, namaKeahlian[k], fmt.Sprintf("%d orang", jmlKeahlian[k]))
 	}
-	fmt.Printf("%s└─────────────────────────────────────────────────────────────────────────────────────────────────┘\n", p)
+	fmt.Printf("%s			└──────────────────────────────────────────────────────────────────────────────────────────────────┘\n", p)
 
 	fmt.Println()
-	fmt.Printf("%sTekan Enter untuk kembali...", p)
+	fmt.Printf("%s			  Tekan Enter untuk kembali...", p)
 	fmt.Scanln()
 	fmt.Scanln()
 }
@@ -711,7 +721,7 @@ func main() {
 			cls()
 			p := pad(lebarAwal)
 			fmt.Println()
-			fmt.Printf("%sTerima kasih telah menggunakan SkillDesa. 🙏\n", p)
+			fmt.Printf("%s			Terima kasih telah menggunakan SkillDesa. 🙏\n", p)
 			fmt.Println()
 			return
 
@@ -734,7 +744,7 @@ func main() {
 					laporan(dataWarga, nData, &status)
 				case 0:
 				default:
-					status = "⚠️  Pilihan tidak valid."
+					status = "			⚠️  Pilihan tidak valid."
 				}
 			}
 		}
